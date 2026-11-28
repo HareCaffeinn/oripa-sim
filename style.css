@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --surface: #fff;
+  --text: #1c2430;
+  --muted: #5a6573;
+  --border: #d3d9e0;
+  --accent: #0f766e;
+  --danger: #b42318;
+  --error-bg: #fef3f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #12161b;
+    --surface: #1b2128;
+    --text: #e6eaef;
+    --muted: #a3adb9;
+    --border: #353e49;
+    --accent: #4fd1c5;
+    --danger: #ff8a80;
+    --error-bg: #3a1f1d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  line-height: 1.6;
+}
+
+.app { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+.lead { margin: 0 0 20px; color: var(--muted); }
+
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+fieldset {
+  margin: 0;
+  padding: 12px 14px 14px;
+  display: grid;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+legend { padding: 0 6px; font-weight: 600; }
+
+label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+.wide { grid-column: 1 / -1; }
+
+input {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.error {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  color: var(--danger);
+  background: var(--error-bg);
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+}
+.error[hidden] { display: none; }
+
+#results { display: grid; gap: 12px; margin-top: 20px; }
+
+.card {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+.card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+
+dl { margin: 0; display: grid; grid-template-columns: 8em 1fr; gap: 6px 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+
+.warn { margin: 0; color: var(--danger); }
+
+@media (max-width: 480px) {
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: 8px; }
+}

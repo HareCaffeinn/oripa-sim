@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>オリパ収支シミュレーター</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>オリパ収支シミュレーター</h1>
+    <p class="lead">構成を入力すると、目標利益ごとに必要なパック数と収支が表示されます。</p>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>販売</legend>
+        <label>1パックの販売価格(円)<input name="packPrice" type="number" min="1" step="1" inputmode="numeric" value="300"></label>
+        <label>ハズレ1パックの仕入れ原価(円)<input name="hazurePrice" type="number" min="0" step="1" inputmode="numeric" value="150"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>大当たり</legend>
+        <label>カード単価(円)<input name="atariPrice" type="number" min="0" step="1" inputmode="numeric" value="10000"></label>
+        <label>枚数(枚)<input name="atariCount" type="number" min="0" step="1" inputmode="numeric" value="10"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>中当たり</legend>
+        <label>カード単価(円)<input name="chuuPrice" type="number" min="0" step="1" inputmode="numeric" value="120"></label>
+        <label>枚数(枚)<input name="chuuCount" type="number" min="0" step="1" inputmode="numeric" value="20"></label>
+      </fieldset>
+
+      <label class="wide">利益目標(円・カンマ区切りで複数)<input name="targets" type="text" inputmode="numeric" value="10000, 15000, 20000, 30000"></label>
+    </form>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="results" aria-live="polite"></section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
