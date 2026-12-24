@@ -1,4 +1,5 @@
 import { calcPacks } from './calc.js';
+import { parseTargets } from './parse.js';
 
 const form = document.querySelector('#form');
 const errorEl = document.querySelector('#error');
@@ -23,12 +24,8 @@ function readInputs() {
     throw new Error('当たりの枚数は、整数で入力してください。');
   }
 
-  const targets = form.elements.targets.value
-    .split(/[,、，\s]+/).filter(Boolean).map(Number);
-  if (targets.length === 0 || !targets.every(Number.isFinite)) {
-    throw new Error('利益目標は、数値をカンマ区切りで入力してください。(例:10000, 20000)');
-  }
-  return { p, targets };
+    const targets = parseTargets(form.elements.targets.value);
+    return { p, targets };
 }
 
 function row(label, value) {
