@@ -18,4 +18,8 @@ describe('parseTargets', () => {
   it('100,500 も桁区切りとみなす', () => {
     expect(() => parseTargets('100,500')).toThrow('桁区切り');
   });
+
+  it('目標が0ならエラーにする', () => {
+    expect(() => parseTargets('0')).toThrow('1円以上');
+  });
 });

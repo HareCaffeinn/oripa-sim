@@ -23,6 +23,9 @@ function readInputs() {
   if (!Number.isInteger(p.atariCount) || !Number.isInteger(p.chuuCount)) {
     throw new Error('当たりの枚数は、整数で入力してください。');
   }
+  if (p.atariCount === 0 && p.chuuCount === 0) {
+    throw new Error('大当たりと中当たりの枚数は、どちらかを1枚以上にしてください。');
+  }
 
     const targets = parseTargets(form.elements.targets.value);
     return { p, targets };
